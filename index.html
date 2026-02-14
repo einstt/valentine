@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    
+    background: url('https://png.pngtree.com/background/20230611/original/pngtree-red-valentines-day-flowers-wallpaper-and-red-hearts-wallpaper-picture-image_3130228.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.proposal-box {
+    background: rgba(255, 192, 203, 0.3);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    max-width: 450px;
+    width: 90%;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #811820;
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    height: 80px;
+    align-items: center;
+}
+
+button {
+    padding: 14px 40px;
+    font-size: 19px;
+    cursor: pointer;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: linear-gradient(45deg, #e00a31, #ff85a1);
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.08);
+}
+
+#no {
+    background: white;
+    color: #ff4d6d;
+    position: relative;
+}
+
+/* Success Page */
+.success-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,240,245,0.92);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.love-letter {
+    background: #fff9f0;
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+.success-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #333;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+<div class="proposal-box" id="mainBox">
+    <h1 id="mainText">Will you be my Valentine?</h1>
+    <div class="btn-container">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<div class="success-page" id="successScreen">
+    <div class="love-letter">
+        <h1 class="success-text">Yayyy!! tysm 💕🎀</h1>
+        <p style="font-size:1.3rem;">You are so sweet fr can u take the ss n send back to me </p>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const mainBox = document.getElementById('mainBox');
+const successScreen = document.getElementById('successScreen');
+const heading = document.getElementById("mainText");
+
+const messages = [
+    "Hey try again 😏",
+    "Nahhh 😭",
+    "Pleaseee 🥺",
+    "Don’t do this to me 😩",
+    "I’ll cry fr 💔",
+    "You sure?? 😳",
+    "Just press YES already 😤"
+];
+
+let messageIndex = 0;
+const MOVE_DISTANCE = 160;
+
+document.addEventListener("mousemove", (e) => {
+
+    const rect = noBtn.getBoundingClientRect();
+    const btnCenterX = rect.left + rect.width / 2;
+    const btnCenterY = rect.top + rect.height / 2;
+
+    const dx = e.clientX - btnCenterX;
+    const dy = e.clientY - btnCenterY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance < 130) {
+        const angle = Math.atan2(dy, dx);
+        const moveX = -Math.cos(angle) * MOVE_DISTANCE;
+        const moveY = -Math.sin(angle) * MOVE_DISTANCE;
+
+        noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+
+        heading.textContent = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+    }
+});
+
+yesBtn.addEventListener('click', () => {
+    mainBox.style.display = 'none';
+    successScreen.style.display = 'flex';
+
+    const duration = 3500;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 },
+            colors: ['#ff4d6d', '#ff85a1', '#ffb3c6']
+        });
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 },
+            colors: ['#ff4d6d', '#ff85a1', '#ffb3c6']
+        });
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+    }());
+});
+</script>
+
+</body>
+</html>
